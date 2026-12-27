@@ -1,0 +1,48 @@
+{%- comment -%}
+  Replaces the theme's sidebar with a header like the one on farouksamarraie.com.
+  The theme's scripts use the #mode-toggle id.
+{%- endcomment -%}
+<header id="site-header">
+  <div class="site-header-inner">
+    <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+    <span class="site-tagline">{{ site.tagline }}</span>
+
+    <div class="site-header-links">
+      <nav aria-label="Main">
+        <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>
+          {{- site.data.locales[include.lang].tabs.home -}}
+        </a>
+        {% for tab in site.tabs %}
+          {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}
+          <a href="{{ tab.url | relative_url }}"{% if tab.url == page.url %} aria-current="page"{% endif %}>
+            {{- site.data.locales[include.lang].tabs.[tab_name] | default: tab.title -}}
+          </a>
+        {% endfor %}
+      </nav>
+
+      <div class="btn-group">
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Switch Mode"
+          id="mode-toggle"
+          data-bs-toggle="dropdown"
+        >
+          <i class="fa-regular fa-sun" data-theme-mode="light"></i>
+          <i class="fa-regular fa-moon" data-theme-mode="dark"></i>
+          <i class="fa-solid fa-display" data-theme-mode="system"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          {% assign modes = 'light,dark,system' | split: ',' %}
+          {% for mode in modes %}
+            <li>
+              <button class="dropdown-item" type="button" data-theme-mode="{{ mode }}">
+                {{- site.data.locales[include.lang].theme[mode] -}}
+              </button>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
