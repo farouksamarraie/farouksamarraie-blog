@@ -1,0 +1,41 @@
+{%- comment -%}
+  Replaces the theme's sidebar with the same header as farouksamarraie.com.
+  The search and #mode-toggle ids are used by the theme's scripts.
+{%- endcomment -%}
+<header id="site-header">
+  <div class="site-header-inner">
+    <a class="site-name" href="https://farouksamarraie.com">{{ site.title }}</a>
+
+    <div class="site-header-links">
+      <nav aria-label="Main">
+        <a href="https://farouksamarraie.com/projects/">Projects</a>
+        <a href="{{ '/' | relative_url }}"{% if page.layout == 'home' %} aria-current="page"{% endif %}>Writing</a>
+        <a href="https://farouksamarraie.com/contact/">Contact</a>
+      </nav>
+
+      <div class="btn-group">
+        <button
+          type="button"
+          class="icon-button"
+          aria-label="Switch Mode"
+          id="mode-toggle"
+          data-bs-toggle="dropdown"
+        >
+          <i class="fa-regular fa-sun" data-theme-mode="light"></i>
+          <i class="fa-regular fa-moon" data-theme-mode="dark"></i>
+          <i class="fa-solid fa-display" data-theme-mode="system"></i>
+        </button>
+        <ul class="dropdown-menu dropdown-menu-end">
+          {% assign modes = 'light,dark,system' | split: ',' %}
+          {% for mode in modes %}
+            <li>
+              <button class="dropdown-item" type="button" data-theme-mode="{{ mode }}">
+                {{- site.data.locales[include.lang].theme[mode] -}}
+              </button>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>

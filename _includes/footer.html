@@ -1,0 +1,9 @@
+<footer id="site-footer" aria-label="Site Info">
+  <p>&copy; {{ 'now' | date: '%Y' }} <a href="https://farouksamarraie.com">{{ site.social.name }}</a></p>
+  <nav aria-label="Browse the blog">
+    {% for tab in site.tabs %}
+      <a href="{{ tab.url | relative_url }}">{{ tab.title | default: tab.name | capitalize }}</a>
+    {% endfor %}
+    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+  </nav>
+</footer>
