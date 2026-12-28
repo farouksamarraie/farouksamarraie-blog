@@ -1,6 +1,6 @@
 {%- comment -%}
   Replaces the theme's sidebar with a header like the one on farouksamarraie.com.
-  The theme's scripts use the #mode-toggle id.
+  Theme comes from the theme's own script in the page head.
 {%- endcomment -%}
 <header id="site-header">
   <div class="site-header-inner">
@@ -20,29 +20,28 @@
         {% endfor %}
       </nav>
 
-      <div class="btn-group">
-        <button
-          type="button"
-          class="icon-button"
-          aria-label="Switch Mode"
-          id="mode-toggle"
-          data-bs-toggle="dropdown"
-        >
-          <i class="fa-regular fa-sun" data-theme-mode="light"></i>
-          <i class="fa-regular fa-moon" data-theme-mode="dark"></i>
-          <i class="fa-solid fa-display" data-theme-mode="system"></i>
-        </button>
-        <ul class="dropdown-menu dropdown-menu-end">
-          {% assign modes = 'light,dark,system' | split: ',' %}
-          {% for mode in modes %}
-            <li>
-              <button class="dropdown-item" type="button" data-theme-mode="{{ mode }}">
-                {{- site.data.locales[include.lang].theme[mode] -}}
-              </button>
-            </li>
-          {% endfor %}
-        </ul>
-      </div>
+      <button type="button" class="icon-button" aria-label="Switch to dark mode" id="mode-toggle">
+        <i class="fa-regular fa-moon" aria-hidden="true"></i>
+        <i class="fa-regular fa-sun" aria-hidden="true"></i>
+      </button>
+      <!-- The theme's scripts stop with an error if there is no menu right after the button. -->
+      <div class="dropdown-menu" hidden></div>
     </div>
   </div>
 </header>
+
+<script>
+  (() => {
+    const root = document.documentElement;
+    const button = document.getElementById('mode-toggle');
+    const setLabel = () => {
+      button.setAttribute('aria-label', Theme.isDark ? 'Switch to light mode' : 'Switch to dark mode');
+    };
+
+    button.addEventListener('click', () => {
+      Theme.update(Theme.isDark ? Theme.Mode.LIGHT : Theme.Mode.DARK);
+    });
+    new MutationObserver(setLabel).observe(root, { attributeFilter: ['data-bs-theme'] });
+    setLabel();
+  })();
+</script>

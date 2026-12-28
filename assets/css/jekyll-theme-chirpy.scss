@@ -161,7 +161,7 @@ body {
       font-size: 15px !important;
     }
 
-    .btn-group {
+    #mode-toggle {
       margin-left: auto;
     }
   }
@@ -176,35 +176,10 @@ body {
   color: var(--ink);
 }
 
-#mode-toggle > i {
+/* The icon shows the mode you would switch to */
+:root:not([data-bs-theme='light']) #mode-toggle > .fa-moon,
+:root:not([data-bs-theme='dark']) #mode-toggle > .fa-sun {
   display: none;
-}
-
-:root[data-bs-theme='light'][data-theme-persisted] #mode-toggle > [data-theme-mode='light'],
-:root[data-bs-theme='dark'][data-theme-persisted] #mode-toggle > [data-theme-mode='dark'],
-:root:not([data-theme-persisted]) #mode-toggle > [data-theme-mode='system'] {
-  display: inline-block;
-}
-
-#mode-toggle + .dropdown-menu {
-  min-width: 8rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--card);
-
-  .dropdown-item {
-    min-height: 40px;
-    color: var(--ink);
-
-    &:hover {
-      background: var(--panel);
-    }
-
-    &.active {
-      background: none;
-      font-weight: 600;
-    }
-  }
 }
 
 /* Banner: the same photo as the LinkedIn banner, with the search box on it */
@@ -630,9 +605,5 @@ h1.dynamic-title {
   p {
     margin: 0;
     text-align: left;
-  }
-
-  .footer-links a + a {
-    margin-left: 0.85rem;
   }
 }

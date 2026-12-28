@@ -47,9 +47,8 @@
     {{ site.data.locales[include.lang].meta | replace: ':PLATFORM', _platform | replace: ':THEME', _theme }}
   </p>
 
-  <!-- The theme shows these links in its sidebar, which this site replaces. -->
+  <!-- The theme shows this link in its sidebar, which this site replaces. -->
   <p class="footer-links">
     <a href="https://github.com/{{ site.github.username }}">GitHub</a>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
   </p>
 </footer>
