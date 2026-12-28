@@ -182,6 +182,14 @@ body {
   display: none;
 }
 
+/* Search is hidden while there are only a few posts. Delete this rule to bring it back. */
+
+#search,
+#search-trigger,
+#search-cancel {
+  display: none !important;
+}
+
 /* Banner: the same photo as the LinkedIn banner, with the search box on it */
 
 #topbar-wrapper {

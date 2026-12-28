@@ -4,6 +4,7 @@ description: Why AI should support diagnosis in Canadian healthcare while physic
 date: 2026-12-23 12:00:00 +0000
 categories: [Health, Artificial Intelligence]
 tags: [ai, ai safety, medical imaging, healthcare policy, canada]
+share_image: /assets/img/posts/ai-medical-imaging/share.jpg
 ---
 
 Every physician, hospital administrator, and health ministry official in Canada is working toward the same outcome: patients who are diagnosed accurately, treated quickly, and protected from harm. Artificial intelligence in medical imaging offers a genuine opportunity to advance that shared goal. Deep learning systems can now analyze chest X-rays, CT scans, and MRIs with a level of consistency and speed that no human radiologist can match, and in controlled studies they have matched specialist-level accuracy in tasks ranging from skin cancer classification to pneumonia detection [1], [6]. For a healthcare system already strained by radiologist shortages, particularly in rural and northern communities [10], [11], this technology is not a distraction from patient care. It is a tool that, used correctly, could meaningfully extend it.
