@@ -8,7 +8,7 @@ tags: [ai, ai training, software, career]
 
 Every AI model depends on people whose names never appear on it. They label the data, judge the answers and correct the mistakes. I'm one of them.
 
-I came to this as a software developer. In 2024, a company in Saudi Arabia acquired a portfolio of sound and data I had built, and I moved from building the data to helping train the models.
+I came to this as a software developer. In 2024, a company in Saudi Arabia acquired a portfolio of sound and data I had built, and I moved from building the data to helping train the models and analyzing where they go wrong.
 
 What I learn about how these models work is useful to any engineer who hopes to have a place in this field. But the same work can teach a system to do what its trainers do for a living. For some it is a step forward, and for others it is what was available when full-time jobs were not.
 
